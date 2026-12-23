@@ -870,11 +870,600 @@ div.next .n {
   padding: 0.9rem 1rem;
 }
 
+/* ==========================================================================
+   Reconciliation layer (Dec 23, 2026): the module pages and the Spanish
+   pages were built with a second class vocabulary that site.css never
+   defined. Every class used in HTML now has a rule here, expressed only
+   with the design tokens above, plus support classes for new pages
+   (.path-steps, .prev-next, .evidence-grid, .curriculum-table,
+   .btn-secondary). Spanish pages still carry an inline <style> after this
+   file, so these rules are the fallback that takes over when that inline
+   block is removed; they must not depend on it.
+   ========================================================================== */
+
+[hidden] { display: none !important; }
+
+dd, dt, td, th, caption { overflow-wrap: anywhere; }
+pre, code { overflow-wrap: anywhere; }
+.tablewrap { max-width: 100%; }
+
+/* --- Inline icons: .check / .ic / .dot -----------------------------------
+   Without a size, an inline SVG fills its column and the open checkmark
+   path closes into a giant filled triangle. Size and stroke every icon
+   the same way .meta svg already did. */
+.check, .ic, .dot {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+.check { color: var(--ok-ink); }
+.ic { color: var(--brand); }
+.dot { color: var(--brand); }
+.caution .ic, .note-box .ic, .callout .ic { color: inherit; }
+.check svg, .ic svg, .dot svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ic svg { width: 1.4rem; height: 1.4rem; }
+
+/* Objective list ("What you will learn"): icon and text on one flex row. */
+.learn ul { list-style: none; padding: 0; margin: 0.4rem 0; }
+.learn li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin: 0.45rem 0;
+}
+.learn li .check { margin-top: 0.2rem; }
+
+/* Module meta line: icon and label stay together and wrap as a unit. */
+.meta li { display: inline-flex; align-items: center; gap: 0.35rem; }
+.meta .dot svg { margin-right: 0; }
+
+/* --- Module page structure ---------------------------------------------- */
+.hero {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+  margin: 0 0 1.2rem;
+  min-width: 0;
+}
+.hero h1 { margin-top: 0.2rem; }
+.lesson-hero .hero { margin-bottom: 0; }
+.purpose { font-size: 1.12rem; color: var(--ink-soft); margin: 0 0 0.8rem; }
+
+.sec { margin-top: 0; }
+.block .sec, .practice .sec, .checksec .sec, .takeaway .sec { margin-top: 0; }
+.sub { margin: 1rem 0 0.4rem; }
+
+.kicker {
+  margin: 0 0 0.35rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+p.kicker { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.04em; }
+h2.kicker { margin-top: 0; color: var(--accent); }
+
+.lbl {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+.step-head h2 { margin: 0.1rem 0 0; }
+
+.tag {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-elev);
+  color: var(--brand);
+  font-weight: 700;
+  font-size: 0.92rem;
+  margin-bottom: 0.45rem;
+}
+.badge {
+  display: inline-block;
+  padding: 0.12rem 0.6rem;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  margin-right: 0.4rem;
+  vertical-align: baseline;
+}
+html[data-theme="dark"] .badge { color: #102025; }
+
+.divider {
+  border: 0;
+  border-top: 2px solid var(--line);
+  margin: 1.4rem 0;
+}
+
+.plain { margin: 0.4rem 0; }
+.plain li { margin: 0.3rem 0; }
+
+.big { font-size: 1.2rem; font-weight: 600; line-height: 1.45; }
+.small { font-size: 0.95rem; color: var(--muted); }
+.hint { color: var(--muted); font-size: 0.97rem; }
+.verdict { font-weight: 800; margin: 0 0 0.35rem; }
+.verdict:empty { margin: 0; }
+
+.scenario {
+  background: var(--bg);
+  border-left: 5px solid var(--brand);
+  border-radius: 0 0.6rem 0.6rem 0;
+  padding: 0.8rem 1rem;
+  font-weight: 600;
+}
+
+/* Two opening questions (Module 2 welcome). */
+.twoq {
+  list-style: none;
+  padding: 0;
+  margin: 0.8rem 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.7rem;
+}
+.twoq li {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  min-width: 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.8rem 0.95rem;
+}
+.twoq .q { margin: 0; font-weight: 700; font-size: 1.1rem; }
+
+/* Caution / note boxes that lead with an icon. */
+.caution:has(> .ic), .note-box:has(> .ic) {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+}
+.caution:has(> .ic) p, .note-box:has(> .ic) p { margin: 0; }
+.caution .ic, .note-box .ic { margin-top: 0.15rem; }
+
+/* Vocabulary list. */
+.words .word {
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--line);
+}
+.words .word:first-child { border-top: 0; }
+.words .word { font-weight: 400; }
+.words dd { margin: 0.1rem 0 0; font-weight: 400; color: var(--ink-soft); }
+
+/* Numbered source list (Module 1, step 2). */
+.sources4 { list-style: none; padding: 0; }
+.sources4 li {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  margin: 0.7rem 0;
+}
+.sources4 p { margin: 0.15rem 0 0; }
+.sn, .tn {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 800;
+}
+html[data-theme="dark"] .sn, html[data-theme="dark"] .tn { color: #102025; }
+
+/* Note-template rows: heading / what to write. */
+.row {
+  display: grid;
+  grid-template-columns: minmax(min(100%, 10rem), 1fr) 2fr;
+  gap: 0.2rem 1rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--line);
+}
+.row:first-child { border-top: 0; }
+.row dt { font-weight: 700; }
+.row dd { margin: 0; color: var(--ink-soft); }
+
+/* Date words as chips (Module 2, step 2). */
+.datewords {
+  list-style: none;
+  padding: 0;
+  margin: 0.6rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.datewords li {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  padding: 0.2rem 0.75rem;
+  font-weight: 600;
+}
+
+/* Date-fit table (Module 2, step 3); wrapper .tablewrap scrolls if needed. */
+.datefit caption {
+  text-align: left;
+  font-weight: 700;
+  padding: 0.4rem 0;
+}
+.datefit th[scope="row"] { background: transparent; }
+
+/* Practice tasks (Module 2). */
+.tasks { list-style: none; padding: 0; margin: 0.6rem 0; }
+.tasks li {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  margin: 0.65rem 0;
+}
+.tasks p { margin: 0.25rem 0 0; }
+
+/* Answer choices and answer guides. */
+.choices { display: grid; gap: 0.2rem; }
+.letter {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--brand);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand);
+  font-weight: 800;
+}
+button.choice.correct .letter, button.choice.wrong .letter {
+  border-color: currentColor;
+  color: inherit;
+}
+.answers {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  padding: 0.6rem 0.9rem;
+  margin-top: 0.9rem;
+}
+.answers summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 2.75rem;
+  padding-block: 0.55rem;
+}
+.answers .body {
+  border-top: 1px solid var(--line);
+  margin-top: 0.5rem;
+  padding-top: 0.6rem;
+}
+.answers .body ol { margin: 0.4rem 0; }
+
+/* Catalog: the module you are on. */
+nav.catalog li { flex-wrap: nowrap; }
+nav.catalog .t { flex: 1 1 auto; min-width: 0; }
+nav.catalog .here { flex: none; }
+nav.catalog li.current {
+  background: var(--bg);
+  border-radius: 0.6rem;
+  padding-inline: 0.6rem;
+  font-weight: 600;
+}
+
+/* --- Spanish page structure (fallback for the inline <style>) ----------- */
+.container {
+  width: min(100% - 1.5rem, var(--max-wide));
+  margin-inline: auto;
+  min-width: 0;
+}
+.header-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 0 0.7rem;
+}
+.brand-block { display: flex; flex-direction: column; min-width: 0; }
+.lang-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-elev);
+  font-weight: 700;
+}
+.lang-switch a { text-decoration: none; min-height: 2.5rem; display: inline-flex; align-items: center; }
+.lang-switch a:hover { text-decoration: underline; }
+.lang-switch [aria-current="page"] { color: var(--ink); font-weight: 800; }
+
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -100px;
+  background: var(--brand-deep);
+  color: #fff;
+  padding: 0.6rem 0.9rem;
+  z-index: 1000;
+  border-radius: 0 0 var(--radius) var(--radius);
+  font-weight: 700;
+}
+html[data-theme="dark"] .skip-link { color: #102025; background: var(--brand); }
+.skip-link:focus { top: 0; }
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem;
+}
+.tools-grid .tool-group {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.65rem 0.8rem;
+  margin: 0;
+  min-width: 0;
+}
+.tool-group-label { font-weight: 700; flex: 1 1 100%; }
+.tool-status { margin: 0.45rem 0 0; font-size: 0.9rem; color: var(--muted); flex: 1 1 100%; }
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0;
+}
+.card {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  min-width: 0;
+}
+.card h3 { margin-top: 0; color: var(--brand); }
+
+.lesson-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--bg-elev);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 0.9rem 1rem;
+  margin: 0 0 0.75rem;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.lesson-card:hover { border-color: var(--brand); }
+.lesson-card[aria-pressed="true"] {
+  border-color: var(--brand);
+  box-shadow: inset 0 0 0 2px var(--brand);
+}
+.lesson-card-title { display: block; font-weight: 700; font-size: 1.05rem; color: var(--brand); margin-bottom: 0.2rem; }
+.lesson-card-desc { display: block; color: var(--ink-soft); }
+
+.player-box {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin: 1rem 0 1.2rem;
+}
+.player-box audio { display: block; width: min(100%, 22rem); height: 2.6rem; }
+.speed-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.75rem;
+  border: 2px solid var(--brand);
+  border-radius: 0.6rem;
+  background: var(--bg-elev);
+  color: var(--brand);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.speed-btn:hover { background: var(--brand); color: #fff; }
+.speed-btn[aria-pressed="true"] { background: var(--brand); color: #fff; }
+html[data-theme="dark"] .speed-btn:hover,
+html[data-theme="dark"] .speed-btn[aria-pressed="true"] { color: #102025; }
+
+.transcript-box {
+  border-top: 1px solid var(--line);
+  margin-top: 0.8rem;
+  padding-top: 0.7rem;
+}
+.transcript-label { font-weight: 700; margin: 0 0 0.4rem; }
+
+.es-audio-soon {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border-radius: 0.6rem;
+  padding: 0.55rem 0.85rem;
+  font-weight: 600;
+  margin: 0.6rem 0;
+}
+.es-audio-pending { color: var(--muted); margin: 0.6rem 0; }
+
+.form-field { margin: 0 0 1rem; max-width: 36rem; }
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.status-banner {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--brand);
+  border-radius: 0 0.7rem 0.7rem 0;
+  padding: 0.85rem 1rem;
+  margin: 1rem 0;
+  font-weight: 600;
+}
+
+/* --- Support classes for new pages ---------------------------------------
+   .path-steps: ordered learner path. Put plain step text in each <li>;
+   do not add your own numbers, the left rule carries the sequence.
+   .prev-next: previous / next navigation row of .btn links; give the
+   next link class "next-link" so it stays on the right when alone.
+   .evidence-grid: cards of proof/numbers; each child becomes a card.
+   .curriculum-table: wrap in .tablewrap; on narrow screens the table
+   itself scrolls sideways instead of squeezing columns. */
+.path-steps {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  display: grid;
+  gap: 0.7rem;
+}
+.path-steps li, .path-step {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--brand);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  box-shadow: var(--shadow);
+  padding: 0.85rem 1rem;
+  min-width: 0;
+}
+.path-steps li > :first-child, .path-step > :first-child { margin-top: 0; }
+.path-steps li > :last-child, .path-step > :last-child { margin-bottom: 0; }
+.path-steps a { font-weight: 700; }
+
+.prev-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: stretch;
+  justify-content: space-between;
+  margin: 1.2rem 0;
+}
+.prev-next a, .prev-next .btn { flex: 1 1 11rem; }
+.prev-next .next-link { margin-left: auto; }
+
+/* Standalone primary/secondary buttons (also work without .btn). */
+.btn-primary, .btn-secondary {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 0.6rem;
+  border: 2px solid var(--brand);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.2;
+}
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-primary:hover { background: var(--brand-deep); color: #fff; }
+html[data-theme="dark"] .btn-primary { color: #102025; }
+html[data-theme="dark"] .btn-primary:hover { color: #102025; }
+.btn-secondary { background: var(--bg-elev); color: var(--brand); }
+.btn-secondary:hover { background: var(--brand); color: #fff; }
+html[data-theme="dark"] .btn-secondary:hover { color: #102025; }
+.btn.btn-secondary { background: var(--bg-elev); color: var(--brand); }
+.btn.btn-secondary:hover { background: var(--brand); color: #fff; }
+html[data-theme="dark"] .btn.btn-secondary:hover { color: #102025; }
+
+/* Callout variants (base .callout above). */
+.callout-ok { background: var(--ok-bg); color: var(--ok-ink); }
+.callout-warn { background: var(--warn-bg); color: var(--warn-ink); }
+.callout > :first-child { margin-top: 0; }
+.callout > :last-child { margin-bottom: 0; }
+.callout a { text-decoration-thickness: 0.1em; }
+
+/* Checklist as a list (fieldset.checklist keeps its label rules above). */
+ul.checklist, ol.checklist { list-style: none; padding: 0; margin: 0.6rem 0; }
+.checklist li {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  margin: 0.45rem 0;
+}
+.checklist li .check { margin-top: 0.2rem; }
+.checklist li label { margin: 0; font-weight: 500; }
+.checklist li input[type="checkbox"] { margin-top: 0.3rem; flex: none; width: 1.15rem; height: 1.15rem; }
+
+.evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0;
+}
+.evidence-grid > * {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  min-width: 0;
+}
+.evidence-grid > * > :first-child { margin-top: 0; }
+.evidence-grid > * > :last-child { margin-bottom: 0; }
+
+.curriculum-table { width: 100%; }
+.curriculum-table caption { text-align: left; font-weight: 700; padding: 0.4rem 0; }
+.curriculum-table th { background: var(--brand); color: #fff; }
+html[data-theme="dark"] .curriculum-table th { color: #102025; }
+.curriculum-table tbody tr:nth-child(even) { background: var(--bg-elev); }
+@media (max-width: 640px) {
+  .curriculum-table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .curriculum-table th, .curriculum-table td { min-width: 8rem; }
+}
+
 @media (max-width: 430px) {
-  .wrap { width: min(100% - 1rem, var(--max-wide)); }
+  .wrap, .container { width: min(100% - 1rem, var(--max-wide)); }
   h1 { font-size: 1.7rem; }
   .site-nav a { min-height: 2.6rem; }
   .brand-name { font-size: 1.05rem; }
+  .hero { padding: 1rem; }
+  .row { grid-template-columns: 1fr; gap: 0.1rem; }
+  .prev-next a, .prev-next .btn { flex: 1 1 100%; }
+  .prev-next .next-link { margin-left: 0; }
 }
 
 @media print {
@@ -894,6 +1483,9 @@ div.next .n {
   .btn,
   button,
   .station-tabs,
+  .prev-next,
+  .module-nav,
+  .cta-row,
   .no-print {
     display: none !important;
   }

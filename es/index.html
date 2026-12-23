@@ -263,7 +263,7 @@
           <span class="brand-tag">Aprendizaje de IA gratis y práctico</span>
         </div>
         <div class="lang-switch" aria-label="Idioma">
-          <a href="../index.html" lang="en" hreflang="en">EN</a>
+          <a href="../index.html" lang="en" hreflang="en">English</a>
           <span aria-hidden="true">|</span>
           <span aria-current="page">ES</span>
         </div>
@@ -271,10 +271,10 @@
       <nav aria-label="Principal">
         <ul>
           <li><a href="index.html">Inicio</a></li>
-          <li><a href="../learn.html">Aprender</a></li>
-          <li><a href="../class.html">Clase</a></li>
+          <li><a href="learn.html">Aprender</a></li>
+          <li><a href="class.html">Clase</a></li>
           <li><a href="../about.html">Acerca de</a></li>
-          <li><a href="../contact.html">Contacto</a></li>
+          <li><a href="contact.html">Contacto</a></li>
           <li><a href="../donate.html">Donar</a></li>
           <li><a href="waitlist.html">Únete a la lista de espera</a></li>
         </ul>
@@ -307,15 +307,7 @@
         </div>
         <div class="tool-group">
           <span class="tool-group-label">Leer esta página</span>
-          <p class="es-audio-soon">Audio en español: pronto</p>
-          <div class="es-audio-pending" hidden>
-          <div class="btn-row">
-            <button type="button" id="read-aloud-btn">Leer en voz alta</button>
-            <button type="button" id="stop-reading-btn">Dejar de leer</button>
-          </div>
-          <p class="tool-status" id="page-audio-status">Audio: listo</p>
-          <audio id="page-audio" controls preload="metadata" src="../assets/audio/es/page-index.mp3" style="width: 100%; margin-top: 0.45rem;"></audio>
-          </div>
+          <p class="es-audio-soon">Audio en español: todavía no está disponible. No hay reproductor en esta página; todo el texto está aquí para leerlo.</p>
         </div>
         <div class="tool-group">
           <span class="tool-group-label">Imprimir</span>
@@ -334,10 +326,21 @@
         <h1>Aprende IA, un paso a la vez.</h1>
         <p>Elige algo que quieras aprender hoy. Puedes ir despacio, repetir las actividades y pedir ayuda cuando la necesites.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="../learn.html">Empieza a aprender gratis</a>
-          <a class="btn" href="../class.html">Únete a la próxima clase</a>
+          <a class="btn btn-primary" href="learn.html">Aprende gratis</a>
+          <a class="btn" href="class.html">Clase gratuita</a>
           <a class="btn" href="../donate.html">Donar</a>
         </div>
+      </section>
+
+      <section>
+        <h2>Elige tu camino</h2>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="learn.html">Aprende gratis</a>
+          <a class="btn" href="class.html">Clase</a>
+          <a class="btn" href="contact.html">Contacto</a>
+          <a class="btn" href="../index.html" lang="en" hreflang="en">English</a>
+        </div>
+        <p>Soy Joseph, tu instructor. En el Nivel 1 cada lección funciona igual: nombro el error, descartamos la definición del libro, te doy una imagen de todos los días y terminamos con una sola línea para recordar. La escalera es: Nivel 1 Palabras, Nivel 2 Guía de investigación, Práctica, Clase, Certificado.</p>
       </section>
 
       <section>
@@ -358,7 +361,7 @@
           <div class="card">
             <h3>Aprende algo nuevo</h3>
             <p>Ve lecciones cortas que explican la IA en lenguaje cotidiano.</p>
-            <a class="btn" href="../learn.html">Empieza a aprender</a>
+            <a class="btn" href="learn.html">Empieza a aprender</a>
           </div>
           <div class="card">
             <h3>Practica una habilidad</h3>
@@ -368,12 +371,12 @@
           <div class="card">
             <h3>Únete a la clase</h3>
             <p>Ve la hora de la próxima clase y el único enlace para unirte, o regístrate para que te enviemos los detalles por correo electrónico.</p>
-            <a class="btn" href="../class.html">Abrir la página de la clase</a>
+            <a class="btn" href="class.html">Abrir la página de la clase</a>
           </div>
           <div class="card">
             <h3>Pide ayuda</h3>
             <p>Recibe orientación si no sabes por dónde empezar, o si tienes una pregunta sobre una clase.</p>
-            <a class="btn" href="../contact.html">Buscar ayuda</a>
+            <a class="btn" href="contact.html">Contacto</a>
           </div>
         </div>
         <div class="cta-row">
@@ -423,11 +426,11 @@
         <li><a href="../about.html">Acerca de</a></li>
         <li><a href="../mission.html">Misión</a></li>
         <li><a href="../programs.html">Programas</a></li>
-        <li><a href="../learn.html">Aprender</a></li>
-        <li><a href="../class.html">Clase</a></li>
+        <li><a href="learn.html">Aprender</a></li>
+        <li><a href="class.html">Clase</a></li>
         <li><a href="../veterans.html">Veteranos</a></li>
         <li><a href="waitlist.html">Únete a la lista de espera</a></li>
-        <li><a href="../contact.html">Contacto</a></li>
+        <li><a href="contact.html">Contacto</a></li>
         <li><a href="../donate.html">Donar</a></li>
         <li><a href="../privacy.html">Privacidad</a></li>
         <li><a href="../accessibility.html">Accesibilidad</a></li>
@@ -492,31 +495,6 @@
         });
       });
 
-      var pageAudio = document.getElementById('page-audio');
-      var pageAudioStatus = document.getElementById('page-audio-status');
-      var readBtn = document.getElementById('read-aloud-btn');
-      var stopBtn = document.getElementById('stop-reading-btn');
-      if (readBtn && pageAudio) {
-        readBtn.addEventListener('click', function () {
-          pageAudio.play().then(function () {
-            pageAudioStatus.textContent = 'Audio: reproduciendo';
-          }).catch(function () {
-            pageAudioStatus.textContent = 'Audio: listo';
-          });
-        });
-      }
-      if (stopBtn && pageAudio) {
-        stopBtn.addEventListener('click', function () {
-          pageAudio.pause();
-          pageAudio.currentTime = 0;
-          pageAudioStatus.textContent = 'Audio: listo';
-        });
-      }
-      if (pageAudio) {
-        pageAudio.addEventListener('ended', function () {
-          pageAudioStatus.textContent = 'Audio: listo';
-        });
-      }
     })();
   </script>
 </body>
